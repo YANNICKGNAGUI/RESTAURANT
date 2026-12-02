@@ -197,3 +197,34 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--da
 .site-footer { background: var(--ink); color: #d6e2ea; padding: 1.5rem var(--gap); font-size: .95rem; }
 .site-footer p { margin: 0; }
 
+/* ---------- 5. Responsive ---------- */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .slate { transform: none; }
+  .layout, .booking { grid-template-columns: 1fr; }
+
+  /* Panier : barre fixe en bas, qui s'ouvre au toucher */
+  .layout { padding-bottom: 6rem; }
+  .cart {
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 30;
+    border-radius: var(--radius) var(--radius) 0 0; border-width: 2px 0 0;
+  }
+  .cart__toggle {
+    display: flex; justify-content: space-between; width: 100%;
+    padding: .9rem var(--gap); border: 0; background: var(--ink); color: var(--white);
+    font: 700 1rem var(--font-display); cursor: pointer;
+  }
+  .cart__body { display: none; max-height: 65vh; overflow-y: auto; }
+  .cart.is-open .cart__body { display: block; }
+}
+
+@media (max-width: 520px) {
+  .field--row { grid-template-columns: 1fr; }
+  .site-header nav { gap: .9rem; }
+}
+
+/* Respect des préférences de mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
