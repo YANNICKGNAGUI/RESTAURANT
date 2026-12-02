@@ -1,4 +1,0 @@
-# Sous Apache : interdit l'accès direct aux réservations (données personnelles)
-<Files "reservations.json">
-  Require all denied
-</Files>
