@@ -3,8 +3,12 @@
   'use strict';
 
   
+
   const URL_MENU = 'data/menu.json';
   const URL_RESA = 'api/reservation.php';
+
+  const URL_MENU = 'menu.json';
+  const URL_RESA = 'reservation.php';
   const CLE_PANIER = 'lacriee.panier.v1';
   const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
 
@@ -110,9 +114,7 @@
     sauverPanier();
   }
 
-  /* ======================================================================
-     2. MENU : chargement, filtres, affichage
-     ====================================================================== */
+  
   async function chargerMenu() {
     try {
       const rep = await fetch(URL_MENU);
@@ -123,7 +125,7 @@
       afficherFiltres();
       afficherMenu();
       afficherArdoise();
-      majPanier();     // nettoie aussi les plats qui n'existent plus
+      majPanier();     
     } catch (e) {
       $('#menu-list').replaceChildren(el('p', { class: 'status is-error',
         text: 'Impossible de charger la carte. Lancez le site avec « php -S localhost:8000 » (le fichier ne s’ouvre pas en double-clic).' }));
@@ -296,7 +298,6 @@
 
   
   function brancher() {
-    // Filtres de catégorie
     $('#filters').addEventListener('click', (e) => {
       const b = e.target.closest('[data-filtre]');
       if (!b) return;
@@ -325,7 +326,7 @@
       const ouvert = $('#cart').classList.toggle('is-open');
       e.currentTarget.setAttribute('aria-expanded', String(ouvert));
     });
-    // Le lien « Réserver avec ce panier » referme le tiroir mobile
+    
     $('.cart__actions a').addEventListener('click', () => {
       $('#cart').classList.remove('is-open');
       $('#cart-toggle').setAttribute('aria-expanded', 'false');
