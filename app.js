@@ -2,9 +2,15 @@
 (() => {
   'use strict';
 
+<<<<<<< HEAD
 
   const URL_MENU = 'data/menu.json';
   const URL_RESA = 'api/reservation.php';
+=======
+  /* ---------- Constantes ---------- */
+  const URL_MENU = 'menu.json';
+  const URL_RESA = 'reservation.php';
+>>>>>>> 3bc7efbeacff1480b8c79490418556670c01ac43
   const CLE_PANIER = 'lacriee.panier.v1';
   const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
 
