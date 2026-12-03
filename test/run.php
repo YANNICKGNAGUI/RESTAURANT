@@ -1,6 +1,4 @@
 <?php
-// Tests unitaires / verification des donnees et fichiers : php tests/run.php
-// Code de sortie 0 = tout est vert, 1 = au moins un test echoue.
 $racine = dirname(__DIR__);
 $echecs = 0;
 $total = 0;

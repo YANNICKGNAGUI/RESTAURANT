@@ -1,6 +1,4 @@
 <?php
-// Verifie la syntaxe de tous les fichiers .php du projet (equivalent de "php -l" sur chaque fichier).
-// Execution : php tests/lint.php
 $racine = dirname(__DIR__);
 $erreurs = 0;
 $compte = 0;

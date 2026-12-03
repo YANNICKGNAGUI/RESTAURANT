@@ -1,8 +1,5 @@
 <?php
-// Test de fumee : interroge l'application EN MARCHE (WampServer, serveur PHP local, mise en ligne).
-// Exemple :
-//   php tests/smoke.php http://localhost/la-criee
-//   php tests/smoke.php http://localhost/la-criee --test-post
+
 $base = rtrim($argv[1] ?? 'http://localhost/la-criee', '/');
 $testerPost = in_array('--test-post', $argv, true);
 $echecs = 0;
@@ -53,7 +50,6 @@ controle('menu.json repond 200 avec JSON valide', $codeMenu === 200 && is_array(
 [$codeApi, $corpsApi] = appeler("$base/reservation.php");
 controle('reservation.php repond (200 ou 405 selon methode)', in_array($codeApi, [200, 405], true), "code $codeApi");
 
-// 4. Test POST optionnel
 if ($testerPost) {
     $payload = json_encode([
         'nom' => 'Test Fumee',
