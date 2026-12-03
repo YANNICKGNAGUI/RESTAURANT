@@ -1,21 +1,14 @@
-/* ==========================================================================
-   La Criée – logique côté client (JavaScript natif, sans dépendance)
-   Rôles :
-     1. Charger le menu (Fetch sur data/menu.json)
-     2. Filtrer la carte par catégorie
-     3. Gérer le panier en temps réel (persisté dans localStorage)
-     4. Valider puis envoyer la réservation au PHP (Fetch POST JSON)
-   ========================================================================== */
+
 (() => {
   'use strict';
 
-  /* ---------- Constantes ---------- */
+
   const URL_MENU = 'data/menu.json';
   const URL_RESA = 'api/reservation.php';
   const CLE_PANIER = 'lacriee.panier.v1';
   const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
 
-  /* ---------- État de l'application ---------- */
+  
   const etat = {
     categories: [],
     plats: [],
@@ -24,10 +17,10 @@
     config: { token: '', creneaux: [], joursFermes: [1], maxPersonnes: 12 },
   };
 
-  /* ---------- Utilitaires ---------- */
+  
   const $ = (sel, racine = document) => racine.querySelector(sel);
 
-  /** Crée un élément DOM sans innerHTML (protège contre les injections XSS). */
+  
   function el(tag, attrs = {}, ...enfants) {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) {
@@ -41,9 +34,7 @@
 
   const platParId = (id) => etat.plats.find((p) => p.id === id);
 
-  /* ======================================================================
-     1. PANIER : persistance localStorage
-     ====================================================================== */
+ 
   function chargerPanier() {
     try {
       const brut = JSON.parse(localStorage.getItem(CLE_PANIER) || '{}');
@@ -53,7 +44,7 @@
       }
       return propre;
     } catch {
-      return {};   // JSON corrompu ou localStorage indisponible
+      return {};   
     }
   }
 
@@ -78,14 +69,14 @@
     majPanier();
   }
 
-  /** Lignes du panier enrichies avec les données du menu. */
+ 
   function lignesPanier() {
     return Object.entries(etat.panier)
       .map(([id, qte]) => ({ plat: platParId(id), qte }))
       .filter((l) => l.plat);
   }
 
-  /** Redessine le panier et synchronise tout ce qui en dépend. */
+  
   function majPanier() {
     const lignes = lignesPanier();
     const liste = $('#cart-items');
@@ -120,9 +111,7 @@
     sauverPanier();
   }
 
-  /* ======================================================================
-     2. MENU : chargement, filtres, affichage
-     ====================================================================== */
+  
   async function chargerMenu() {
     try {
       const rep = await fetch(URL_MENU);
@@ -133,7 +122,7 @@
       afficherFiltres();
       afficherMenu();
       afficherArdoise();
-      majPanier();     // nettoie aussi les plats qui n'existent plus
+      majPanier();     
     } catch (e) {
       $('#menu-list').replaceChildren(el('p', { class: 'status is-error',
         text: 'Impossible de charger la carte. Lancez le site avec « php -S localhost:8000 » (le fichier ne s’ouvre pas en double-clic).' }));
@@ -192,11 +181,7 @@
     });
   }
 
-  /* ======================================================================
-     3. RÉSERVATION : configuration serveur, validation, envoi
-     ====================================================================== */
 
-  /** Récupère jeton CSRF, créneaux et règles depuis PHP (source de vérité unique). */
   async function chargerConfigReservation() {
     try {
       const rep = await fetch(URL_RESA, { headers: { Accept: 'application/json' } });
@@ -211,7 +196,7 @@
       statut('Le serveur PHP ne répond pas. Lancez « php -S localhost:8000 » dans le dossier du projet.', 'error');
     }
 
-    // La date minimale est aujourd'hui (heure locale du navigateur)
+
     const d = new Date();
     const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     $('#f-date').min = iso;
@@ -234,7 +219,7 @@
     }
   }
 
-  /** Validation côté client (confort). Le PHP revalide tout : ne jamais faire confiance au navigateur. */
+  
   function valider(d) {
     const e = {};
     if (d.nom.length < 2) e.nom = 'Indiquez votre nom (2 caractères minimum).';
@@ -309,11 +294,8 @@
     }
   }
 
-  /* ======================================================================
-     4. ÉVÉNEMENTS (délégation : un seul écouteur par zone)
-     ====================================================================== */
+
   function brancher() {
-    // Filtres de catégorie
     $('#filters').addEventListener('click', (e) => {
       const b = e.target.closest('[data-filtre]');
       if (!b) return;
@@ -322,13 +304,13 @@
       afficherMenu();
     });
 
-    // Boutons « Ajouter » (carte et ardoise)
+    
     document.addEventListener('click', (e) => {
       const b = e.target.closest('[data-action="ajouter"]');
       if (b) ajouter(b.dataset.id);
     });
 
-    // Boutons + / − du panier
+    
     $('#cart-items').addEventListener('click', (e) => {
       const b = e.target.closest('[data-action]');
       if (!b) return;
@@ -337,12 +319,12 @@
 
     $('#cart-clear').addEventListener('click', viderPanier);
 
-    // Panier repliable sur mobile
+   
     $('#cart-toggle').addEventListener('click', (e) => {
       const ouvert = $('#cart').classList.toggle('is-open');
       e.currentTarget.setAttribute('aria-expanded', String(ouvert));
     });
-    // Le lien « Réserver avec ce panier » referme le tiroir mobile
+    
     $('.cart__actions a').addEventListener('click', () => {
       $('#cart').classList.remove('is-open');
       $('#cart-toggle').setAttribute('aria-expanded', 'false');
@@ -351,7 +333,6 @@
     $('#booking-form').addEventListener('submit', envoyerReservation);
   }
 
-  /* ---------- Démarrage ---------- */
   document.addEventListener('DOMContentLoaded', () => {
     brancher();
     majPanier();
