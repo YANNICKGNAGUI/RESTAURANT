@@ -2,15 +2,13 @@
 (() => {
   'use strict';
 
-<<<<<<< HEAD
+  
 
   const URL_MENU = 'data/menu.json';
   const URL_RESA = 'api/reservation.php';
-=======
-  /* ---------- Constantes ---------- */
+
   const URL_MENU = 'menu.json';
   const URL_RESA = 'reservation.php';
->>>>>>> 3bc7efbeacff1480b8c79490418556670c01ac43
   const CLE_PANIER = 'lacriee.panier.v1';
   const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
 
@@ -23,10 +21,10 @@
     config: { token: '', creneaux: [], joursFermes: [1], maxPersonnes: 12 },
   };
 
-  
+ 
   const $ = (sel, racine = document) => racine.querySelector(sel);
 
-  
+ 
   function el(tag, attrs = {}, ...enfants) {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) {
@@ -40,7 +38,6 @@
 
   const platParId = (id) => etat.plats.find((p) => p.id === id);
 
- 
   function chargerPanier() {
     try {
       const brut = JSON.parse(localStorage.getItem(CLE_PANIER) || '{}');
@@ -75,7 +72,7 @@
     majPanier();
   }
 
- 
+  
   function lignesPanier() {
     return Object.entries(etat.panier)
       .map(([id, qte]) => ({ plat: platParId(id), qte }))
@@ -187,7 +184,7 @@
     });
   }
 
-
+  
   async function chargerConfigReservation() {
     try {
       const rep = await fetch(URL_RESA, { headers: { Accept: 'application/json' } });
@@ -201,7 +198,6 @@
     } catch {
       statut('Le serveur PHP ne répond pas. Lancez « php -S localhost:8000 » dans le dossier du projet.', 'error');
     }
-
 
     const d = new Date();
     const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -300,7 +296,7 @@
     }
   }
 
-
+  
   function brancher() {
     $('#filters').addEventListener('click', (e) => {
       const b = e.target.closest('[data-filtre]');
@@ -325,7 +321,7 @@
 
     $('#cart-clear').addEventListener('click', viderPanier);
 
-   
+    
     $('#cart-toggle').addEventListener('click', (e) => {
       const ouvert = $('#cart').classList.toggle('is-open');
       e.currentTarget.setAttribute('aria-expanded', String(ouvert));
@@ -339,6 +335,7 @@
     $('#booking-form').addEventListener('submit', envoyerReservation);
   }
 
+  
   document.addEventListener('DOMContentLoaded', () => {
     brancher();
     majPanier();
